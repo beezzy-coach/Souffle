@@ -1,0 +1,6 @@
+build/
+build-*/
+.git/
+.env
+*.log
+firmware/platform/esp32/build/

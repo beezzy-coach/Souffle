@@ -1,0 +1,44 @@
+# Publie la carte de Souffle sur GitHub Pages, en mode démonstration (données fictives, sans passerelle).
+# - Pull Request : vérifie seulement que les fichiers sont présents.
+# - Fusion sur main : publie.
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["gateway/web/**", ".github/workflows/pages.yml"]
+  pull_request:
+    paths: ["gateway/web/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier la carte
+        run: test -f gateway/web/index.html && test -f gateway/web/mock-data.json
+      # Sans passerelle, la carte bascule d'elle-même sur mock-data.json.
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: gateway/web
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

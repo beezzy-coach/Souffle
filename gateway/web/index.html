@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Souffle — la qualité de l'air de mon quartier</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>🌬️ Souffle</h1>
+    <p class="tagline">La qualité de l'air de mon quartier, mesurée par ses habitants.</p>
+    <p class="updated" id="updated" aria-live="polite"></p>
+    <!-- TODO: À implémenter par le développeur (SOU-002) : lien « Comprendre l'indice » vers indice.html -->
+  </header>
+
+  <div class="notice" id="mock-notice" hidden>
+    ⚠️ Passerelle injoignable : la carte affiche des <strong>données de démonstration</strong>.
+  </div>
+
+  <main class="layout">
+    <div id="map" class="map" role="region" aria-label="Carte des capteurs"></div>
+
+    <aside class="panel">
+      <section id="detail" class="detail" hidden></section>
+
+      <h2>Capteurs</h2>
+      <ul id="station-list" class="station-list"></ul>
+
+      <!-- TODO: À implémenter par le développeur (SOU-005) : légende des 6 classes de l'indice -->
+    </aside>
+  </main>
+
+  <footer class="footer">
+    Indice « particules » indicatif, calculé selon les seuils de l'indice ATMO 2021.
+    Pour l'indice officiel, consultez votre association agréée de surveillance de la qualité de l'air.
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

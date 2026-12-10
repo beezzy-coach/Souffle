@@ -1,0 +1,25 @@
+services:
+  gateway:
+    build: .
+    command: ["souffle-gateway"]
+    env_file: .env
+    environment:
+      SOUFFLE_STATIONS_FILE: /app/common/stations.csv
+      SOUFFLE_WEB_DIR: /app/gateway/web
+    ports:
+      - "${SOUFFLE_HTTP_PORT:-8080}:${SOUFFLE_HTTP_PORT:-8080}"
+      - "${SOUFFLE_UDP_PORT:-7070}:${SOUFFLE_UDP_PORT:-7070}/udp"
+    restart: unless-stopped
+
+  # 6 capteurs simulés autour de Grenoble : ils exécutent le vrai code du firmware.
+  simulator:
+    build: .
+    command: ["souffle-sim"]
+    env_file: .env
+    environment:
+      SOUFFLE_GATEWAY_HOST: gateway
+      SOUFFLE_GATEWAY_PORT: ${SOUFFLE_UDP_PORT:-7070}
+      SOUFFLE_STATIONS_FILE: /app/common/stations.csv
+    depends_on:
+      - gateway
+    restart: unless-stopped

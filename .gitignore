@@ -1,0 +1,26 @@
+# Build CMake
+build/
+build-*/
+cmake-build-*/
+compile_commands.json
+
+# ESP-IDF
+firmware/platform/esp32/build/
+firmware/platform/esp32/sdkconfig
+firmware/platform/esp32/sdkconfig.old
+firmware/platform/esp32/managed_components/
+
+# Environnement
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.cache/

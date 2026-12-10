@@ -1,0 +1,111 @@
+[
+  {
+    "id": "GRE-001",
+    "name": "Grenoble — Place Victor Hugo",
+    "latitude": 45.1885,
+    "longitude": 5.7245,
+    "received": 1,
+    "latest": {
+      "timestamp": 1796900000,
+      "pm1": 2.8,
+      "pm25": 4.0,
+      "pm10": 6.0,
+      "temperature": 12.0,
+      "humidity": 60.0,
+      "battery": 100
+    },
+    "atmo": {
+      "level": 1,
+      "label": "Bon"
+    }
+  },
+  {
+    "id": "GRE-002",
+    "name": "Grenoble — Gare",
+    "latitude": 45.1913,
+    "longitude": 5.7146,
+    "received": 1,
+    "latest": {
+      "timestamp": 1796900000,
+      "pm1": 9.8,
+      "pm25": 14.0,
+      "pm10": 24.0,
+      "temperature": 12.0,
+      "humidity": 60.0,
+      "battery": 100
+    },
+    "atmo": {
+      "level": 2,
+      "label": "Moyen"
+    }
+  },
+  {
+    "id": "GRE-003",
+    "name": "Échirolles — Grand Place",
+    "latitude": 45.1557,
+    "longitude": 5.729,
+    "received": 1,
+    "latest": {
+      "timestamp": 1796900000,
+      "pm1": 16.1,
+      "pm25": 23.0,
+      "pm10": 38.0,
+      "temperature": 12.0,
+      "humidity": 60.0,
+      "battery": 100
+    },
+    "atmo": {
+      "level": 3,
+      "label": "Dégradé"
+    }
+  },
+  {
+    "id": "GRE-004",
+    "name": "Saint-Martin-d'Hères — Campus",
+    "latitude": 45.1907,
+    "longitude": 5.7657,
+    "received": 1,
+    "latest": {
+      "timestamp": 1796900000,
+      "pm1": 6.3,
+      "pm25": 9.0,
+      "pm10": 16.0,
+      "temperature": 12.0,
+      "humidity": 60.0,
+      "battery": 100
+    },
+    "atmo": {
+      "level": 1,
+      "label": "Bon"
+    }
+  },
+  {
+    "id": "GRE-005",
+    "name": "Meylan — Inovallée",
+    "latitude": 45.2099,
+    "longitude": 5.781,
+    "received": 1,
+    "latest": {
+      "timestamp": 1796900000,
+      "pm1": 21.7,
+      "pm25": 31.0,
+      "pm10": 47.0,
+      "temperature": 12.0,
+      "humidity": 60.0,
+      "battery": 100
+    },
+    "atmo": {
+      "level": 4,
+      "label": "Mauvais"
+    }
+  },
+  {
+    "id": "GRE-006",
+    "name": "Fontaine — La Poya",
+    "latitude": 45.1928,
+    "longitude": 5.6853,
+    "received": 0,
+    "latest": null,
+    "atmo": null
+  }
+]
